@@ -1,6 +1,6 @@
 <template>
       <Header/>
-      <SidebarLeft/>
+<!--      <SidebarLeft/>-->
       <div id="system_content">                    
         <router-view/>
       </div>

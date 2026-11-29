@@ -1,43 +1,25 @@
 <template>
   <header id="system_top_bar" class="d-print-none">
-    <!-- LOGO -->
-    <div id="logo_container" class="d-none d-lg-block d-xl-block float-left">
-        <img style="height: 25px;" v-bind:src="globalVariables.baseUrl+'theme/images/logo-lg.png'" alt="">        
+    <div class="tabs">
+      <router-link to="/" class="menu_tab selected">{{labels.get('label_dashboard')}}</router-link>
+      <template v-for="(menu, index) in globalVariables.user.tasks.tasksTree">
+<!--        <button type="button" class="menu_tab">{{getName(menu)}}</button>-->
+        <a v-if="menu.type=='MODULE'" class="menu_tab">{{getName(menu)}}</a>
+        <router-link class="menu_tab" v-else :to="'/'+menu.url">{{ getName(menu)}}</router-link>
+<!--        <router-link class="menu_tab" v-else :to="{ path: '/'+menu.url, query: { refresh: Date.now() } }">{{ getName(menu)}}</router-link>-->
+      </template>
     </div>
-    <!-- Left Sidebar handler -->
-    <button id="handler_left_sidebar" class="handler-sidebar float-left">
-        <i class="bi bi-justify fs-3"></i>
-    </button>
-    <ul class="list-unstyled float-right mb-0">
-        <li class="d-none">
-            <a class="nav-link dropdown-toggle mr-0" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                                <span class="ml-1">
-                                    {{labels.get('label_change_language')}}
-                                </span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-right">
-                <!-- item-->
-                <a v-for="(language,i) in globalVariables.language_available" :key="'language_'+i" href="#" class="dropdown-item" v-on:click="systemFunctions.changeLanguage(language)">
-                    <span>{{labels.get('label_'+language)}}</span>
-                </a>                
-            </div>
-        </li>
-        <!-- Users options -->
-        <li>
-            <a class="nav-link dropdown-toggle mr-0" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                <img v-bind:src="(globalVariables.user.profile_picture?globalVariables.baseURLUploadedFilesLink+'/'+globalVariables.user.profile_picture:globalVariables.baseUrl+'theme/images/guest.png')" alt="profileImage" class="rounded-circle" style="height: 32px;width: 32px;">
-            </a>
-            <div class="dropdown-menu dropdown-menu-right">
-                <div class="dropdown-item">
-                    <h6 class="text-overflow m-0">{{labels.get('label_welcome')}} {{globalVariables.user.name}}</h6>
-                </div>
-                <router-link to="/user/profile" :class="'dropdown-item'"><i class="bi bi-person-square"></i> {{labels.get('label_profile_settings')}}</router-link>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="system_ajax dropdown-item" v-on:click.prevent="logout"><i class="icon-mid bi bi-power me-2"></i> {{labels.get('label_logout')}}</a>
-            </div>            
-        </li>
-    </ul>
+    <div class="row logoutBar m-0">
+      <div class="col-6">
+        Malik Group | {{globalVariables.user.name}}
+      </div>
+      <div class="col-6 text-right">
+        <router-link to="/user/profile"><i class="bi bi-person-square"></i> {{labels.get('label_profile_settings')}}</router-link>
+        <a href="#" class="system_ajax ml-2" v-on:click.prevent="logout"><i class="icon-mid bi bi-power me-2"></i> {{labels.get('label_logout')}}</a>
+      </div>
+    </div>
 </header>
+
 </template>
 <script setup>
     import globalVariables from "@/assets/globalVariables";
@@ -45,7 +27,13 @@
     import labels from '@/labels' 
     import {useRouter} from 'vue-router';
     import axios from 'axios';
+    import menuLabels from "@/labels/menu";
     const router =useRouter()
+    console.log( globalVariables.user.tasks.tasksTree)
+    const getName=(menu)=>{
+      return menuLabels[menu.name] ? (menuLabels[menu.name][globalVariables.language]?menuLabels[menu.name][globalVariables.language]: menu.name) : menu.name;
+      //return menu.name;
+    }
 
     const logout=()=>{            
         axios.get('/user/logout')

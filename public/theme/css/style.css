@@ -1,4 +1,6 @@
-
+body{
+    font-family: "Verdana, Arial, Helvetica";
+}
 a,
 a:hover,
 a:focus {
@@ -11,61 +13,54 @@ a:focus {
     header STYLE
 ----------------------------------------------------- */
 #system_top_bar {
-    background: linear-gradient(118deg,#7367f0,rgba(115,103,240,.7));
-    padding: 0 10px 0 0;
+    background-color: #285b86;
+    color: #436976;
+    padding: 10px 0 0 0;
+    margin: 0 20px;
     position: fixed;
     left: 0;
     right: 0;
-    height: 70px;
+    height: 50px;
     z-index: 2000;
 }
-#system_top_bar ul >li {
-    float: left;
-    margin-left: 0;
+#system_top_bar .tabs {
+    padding: 0 0 0 0;
+    background: none transparent scroll repeat 0% 0%;
+    white-space: nowrap;
+    border-collapse: collapse;
+    border-bottom: 1px solid #8cacbb;
+
 }
-#system_top_bar .nav-link {
-    padding: 0 15px;
-    color: rgba(255,255,255,.8);
-    min-width: 32px;
-    display: block;
-    line-height: 70px;
-    text-align: center;
-    max-height: 70px;
+#system_top_bar .tabs a.selected {
+    border-top: 1px solid #8cacbb;
+    border-right: 1px solid #8cacbb;
+    border-bottom:  1px solid #dee7ec;
+    border-left: 1px solid #8cacbb;
+    font-weight: normal;
+    background: #dee7ec;
+    color: #436976;
 }
-#system_top_bar #logo_container {
-    height: 70px;
-    width: 250px;
-    float: left;
-    line-height: 70px;
-    background-color: #343c49;
-    -webkit-transition: all .2s ease-out;
-    transition: all .2s ease-out;
-    text-align: center;
-}
-#system_top_bar .handler-sidebar {
-    border: none;
-    color: #fff;
-    display: inline-block;
-    height: 70px;
-    line-height: 70px;
-    width: 60px;
-    background-color: transparent;
-    font-size: 24px;
+#system_top_bar .tabs a {
+    border: 1px solid #8cacbb;
+    padding: 3px 10px;
+    font-weight: normal;
+    background: white scroll repeat 0% 0%;
+    color: #436976;
+    margin-right: 0;
+    height: 34px;
     cursor: pointer;
 }
-.badge-pink
-{
-    background-color: #f06292;
+#system_top_bar .tabs a:hover {
+    background: #dee7ec;
+    color: #436976;
 }
-.notification-list{
-    position: relative;
+#system_top_bar .logoutBar {
+    background: #dee7ec;
+    color: black;
+    border-bottom: 1px solid #8cacbb;
+    width: 100%;
 }
-.notification-list .noti-icon-badge {
-    display: inline-block;
-    position: absolute;
-    top: 16px;
-    right: 10px;
-}
+
 /* ---------------------------------------------------
     SIDEBAR STYLE
 ----------------------------------------------------- */
@@ -173,15 +168,15 @@ a:focus {
     #system_right_sidebar.inactive {
         right: 0;
     }
-
 }
 /* ---------------------------------------------------
     CONTENT STYLE
 ----------------------------------------------------- */
 #system_content{
-    padding:90px 20px 50px;
+    padding:60px 20px 50px;
     transition: all 0.3s;
-    margin-left: 250px;
+    /*margin-left: 250px;*/
+    margin-left: 0;
     /* margin-right: 250px; only if right sidebar active */
 
 }

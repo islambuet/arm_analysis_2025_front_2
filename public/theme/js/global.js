@@ -13,6 +13,11 @@ $(document).ready(function ()
         $('#system_left_sidebar').removeClass('inactive');
         $('#system_content').removeClass('inactive_left_sidebar');
     });
+    $(document).on("click", ".menu_tab", function(event)
+    {
+        $('.menu_tab').removeClass('selected')
+        $(this).addClass('selected')
+    });
 
     $(document).on("click", ".eye_password", function(event)
     {
