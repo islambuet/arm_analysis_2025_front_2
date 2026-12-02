@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 function getRoutes() {
   let routes =[];
   routes.push({ path: '/', component: () => import('@/tasks/Dashboard.vue')});
+  routes.push({ path: '/system_module/:index', component: () => import('@/tasks/SystemModule.vue')});
   let vue_index_files = require.context('@/tasks/',true,/\/Index\.vue$/).keys();
   for(let i=0;i<vue_index_files.length;i++) {
     let index_file=vue_index_files[i];

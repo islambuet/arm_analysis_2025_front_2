@@ -4,7 +4,8 @@
       <router-link to="/" class="menu_tab selected">{{labels.get('label_dashboard')}}</router-link>
       <template v-for="(menu, index) in globalVariables.user.tasks.tasksTree">
 <!--        <button type="button" class="menu_tab">{{getName(menu)}}</button>-->
-        <a v-if="menu.type=='MODULE'" class="menu_tab">{{getName(menu)}}</a>
+<!--        <a v-if="menu.type=='MODULE'" class="menu_tab">{{getName(menu)}}</a>-->
+        <router-link class="menu_tab" v-if="menu.type=='MODULE'" :to="'/system_module/'+index">{{ getName(menu)}}</router-link>
         <router-link class="menu_tab" v-else :to="'/'+menu.url">{{ getName(menu)}}</router-link>
 <!--        <router-link class="menu_tab" v-else :to="{ path: '/'+menu.url, query: { refresh: Date.now() } }">{{ getName(menu)}}</router-link>-->
       </template>
