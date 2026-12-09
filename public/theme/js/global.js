@@ -15,8 +15,8 @@ $(document).ready(function ()
     });
     $(document).on("click", ".menu_tab", function(event)
     {
-        $('.menu_tab').removeClass('selected')
-        $(this).addClass('selected')
+        $('.menu_tab').attr('data-selected',0)
+        $(this).attr('data-selected',1)
     });
 
     $(document).on("click", ".eye_password", function(event)

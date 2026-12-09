@@ -1,12 +1,12 @@
 <template>
   <header id="system_top_bar" class="d-print-none">
     <div class="tabs">
-      <router-link to="/" class="menu_tab selected">{{labels.get('label_dashboard')}}</router-link>
+      <router-link to="/" class="menu_tab" data-selected="1">{{labels.get('label_dashboard')}}</router-link>
       <template v-for="(menu, index) in globalVariables.user.tasks.tasksTree">
 <!--        <button type="button" class="menu_tab">{{getName(menu)}}</button>-->
 <!--        <a v-if="menu.type=='MODULE'" class="menu_tab">{{getName(menu)}}</a>-->
-        <router-link class="menu_tab" v-if="menu.type=='MODULE'" :to="'/system_module/'+index">{{ getName(menu)}}</router-link>
-        <router-link class="menu_tab" v-else :to="'/'+menu.url">{{ getName(menu)}}</router-link>
+        <router-link class="menu_tab" data-selected="0" v-if="menu.type=='MODULE'" :to="'/system_module/'+index">{{ getName(menu)}}</router-link>
+        <router-link class="menu_tab" data-selected="0" v-else :to="'/'+menu.url">{{ getName(menu)}}</router-link>
 <!--        <router-link class="menu_tab" v-else :to="{ path: '/'+menu.url, query: { refresh: Date.now() } }">{{ getName(menu)}}</router-link>-->
       </template>
     </div>

@@ -6,7 +6,7 @@ const language = localStorage.getItem(localStorageLanguageStr) ? localStorage.ge
 let baseURLApiServer='http://localhost/arm_analysis_api/public/api';
 let baseURLUploadServer='http://localhost/uploads/public/api';
 let baseURLUploadedFilesLink='http://localhost/uploads/public';
-let active_site=1;//1=live;2=demo
+let active_site=2;//1=live;2=demo
 if(process.env.NODE_ENV=='production')
 {
   if(active_site==1){
