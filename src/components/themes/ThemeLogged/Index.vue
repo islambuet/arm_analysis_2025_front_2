@@ -10,6 +10,6 @@
   import SidebarLeft from "./SidebarLeft.vue";
   $(document).ready(async function()
   {
-    $('#system_content').css("padding-top", $('#system_top_bar').height()+20);
+    //$('#system_content').css("padding-top", $('#system_top_bar').height()+20);
   })
 </script>
