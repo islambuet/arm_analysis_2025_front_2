@@ -20,6 +20,13 @@
       </nav>
   </div>
   <div id="dashboard_filters" style="background: rgba(255,255,255,.62);padding: 10px">
+    <div class="row">
+      <div class="col-12">
+        <div class="input-group">
+          <button type="button" class="mr-2 mb-2 btn btn-sm bg-gradient-success" @click="toggoleFilterPanel"> Hide / Show Filter </button>
+        </div>
+      </div>
+    </div>
     <form id="formDetailsSearch">
       <div class="row">
         <div class="col-xl-1 col-md-2 col-6">
@@ -98,45 +105,38 @@
         </div>
         <div class="col-xl-8 col-12">
           <div class="row">
-            <div class="col-xl-2 col-md-3 col-6">
-              <label>Period</label>
-              <div class="input-group">
-                <select id="dashboard_search_period" class="form-control">
-                  <option value="fy">Fiscal year wise</option>
-                  <option value="mon">Month wise</option>
-                  <option value="sea">Season (4 months)</option>
-                  <option value="cus">Custom range</option>
-                </select>
-              </div>
-            </div>
             <div class="col-md-2 col-6">
               <label>{{labels.get('label_fiscal_year')}}</label>
               <div class="input-group">
-                <select id="dashboard_fiscal_year" class="form-control" name="options[fiscal_year]">
-                  <option value="">{{labels.get('label_select')}}</option>
-                </select>
-              </div>
-            </div>
-            <div class="col-md-2 col-6">
-              <label>{{labels.get('label_month')}}</label>
-              <div class="input-group">
-                <select id="dashboard_month" class="form-control" name="options[month]">
-                  <option value="">{{labels.get('label_select')}}</option>
-                </select>
-              </div>
-            </div>
-            <div class="col-md-2 col-6">
-              <label>{{labels.get('label_month')}}</label>
-              <div class="input-group">
-                <select id="dashboard_month" class="form-control" name="options[month]">
+                <select id="dashboard_search_fiscal_year" class="form-control" name="options[fiscal_year]">
                   <option value="">{{labels.get('label_select')}}</option>
                 </select>
               </div>
             </div>
             <div class="col-md-3 col-6">
+              <label>Season/Month</label>
+              <div class="input-group">
+                <select id="dashboard_search_season_month" class="form-control">
+                  <option value="">{{labels.get('label_select')}}</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-2 col-6">
+              <label>Date From</label>
+              <div class="input-group">
+                <input id="dashboard_search_date_from" type="date" class="form-control" name="options[date_from]">
+              </div>
+            </div>
+            <div class="col-md-2 col-6">
+              <label>Date To</label>
+              <div class="input-group">
+                <input id="dashboard_search_date_to" type="date" class="form-control" name="options[date_to]">
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
               <label>&nbsp;</label>
               <div class="input-group">
-                <button type="button" class="mr-2 mb-2 btn btn-sm bg-gradient-success"><i class="bi bi-plus-circle"></i> Reset Filter </button>
+                <button type="button" class="mr-2 mb-2 btn btn-sm bg-gradient-success" @click="initializeSearchFields"><i class="bi bi-plus-circle"></i> Reset Filter </button>
               </div>
             </div>
           </div>
@@ -373,6 +373,32 @@
       return html;
     }
 
+    const toggoleFilterPanel=async ()=>{
+
+      $('#formDetailsSearch').toggle(400);
+    }
+    const initializeSearchFields=async ()=>{
+      $('#dashboard_search_part_id').html(getPartDropdownHtml(taskData.user_locations.part_id,0));
+      $('#dashboard_search_area_id').html(getAreaDropdownHtml(taskData.user_locations.part_id,taskData.user_locations.area_id,0));
+      $('#dashboard_search_territory_id').html(getTerritoryDropdownHtml(taskData.user_locations.area_id,taskData.user_locations.territory_id,0));
+      $('#dashboard_search_distributor_id').html(getDistributorDropdownHtml(taskData.user_locations.territory_id,0));
+      $('#dashboard_search_dealer_id').html('<option value="">'+labels.get('label_select')+'</option>');
+      $('#dashboard_search_crop_id').html(getCropDropdownHtml(0));
+      $('#dashboard_search_pack_size_id').html('<option value="">'+labels.get('label_select')+'</option>');
+      $('#dashboard_search_variety_id').html('<option value="">'+labels.get('label_select')+'</option>');
+      $('#dashboard_search_crop_type_id').html('<option value="">'+labels.get('label_select')+'</option>');
+      let html='';
+      //options:new Array(globalVariables.current_fiscal_year-globalVariables.sales_starting_year+1).fill().map((temp,index) => {return {value:globalVariables.current_fiscal_year-index,label:(globalVariables.current_fiscal_year-index)+' - '+(globalVariables.current_fiscal_year-index+1)}}),
+      for(let i=0;i<(globalVariables.current_fiscal_year-globalVariables.sales_starting_year+1);i++)
+      {
+        html += ('<option value="' + (globalVariables.current_fiscal_year-i) + '"' +' >' + (globalVariables.current_fiscal_year-i)+' - ' +(globalVariables.current_fiscal_year-i+1)+ '</option>');
+      }
+      $('#dashboard_search_fiscal_year').html(html);
+      if ($(window).width() < 768) {
+        // Code for small devices
+        $('#formDetailsSearch').hide();
+      }
+    }
     const init=async ()=>{
       await axios.get(taskData.api_url+'/dashboard-initialize').then((res)=>{
         if (res.data.error == "") {
@@ -386,11 +412,8 @@
           taskData.crop_types=res.data.crop_types;
           taskData.varieties=res.data.varieties;
           taskData.pack_sizes=res.data.pack_sizes;
-          $('#dashboard_search_part_id').html(getPartDropdownHtml(taskData.user_locations.part_id,0));
-          $('#dashboard_search_area_id').html(getAreaDropdownHtml(taskData.user_locations.part_id,taskData.user_locations.area_id,0));
-          $('#dashboard_search_territory_id').html(getTerritoryDropdownHtml(taskData.user_locations.area_id,taskData.user_locations.territory_id,0));
-          $('#dashboard_search_distributor_id').html(getDistributorDropdownHtml(taskData.user_locations.territory_id,0));
-          $('#dashboard_search_crop_id').html(getCropDropdownHtml(0));
+          initializeSearchFields();
+
         }
         else{
           toastFunctions.showResponseError(res.data)
